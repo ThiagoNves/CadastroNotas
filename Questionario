@@ -1,0 +1,53 @@
+O que é uma sessão em PHP?
+Uma sessão é um recurso do PHP que permite guardar informações de um usuário durante a navegação entre diferentes páginas. Neste projeto, ela é utilizada para manter os dados das notas cadastradas temporariamente.
+
+Por que utilizamos isset() antes de criar o array de notas dos alunos?
+Porque isset() verifica se a variável de sessão já existe. Assim, o sistema só cria um array vazio na primeira visita, evitando apagar os registros que já foram cadastrados.
+
+Qual é a diferença entre $_POST e $_SESSION?
+$_POST recebe dados enviados por um formulário através do método POST. Já $_SESSION armazena informações que podem ser utilizadas em diferentes páginas durante a sessão do usuário.
+
+Para que serve o comando foreach na listagem dos registros?
+O foreach percorre os registros armazenados no array, permitindo mostrar cada aluno, sua disciplina, sua nota e a data da última alteração.
+
+Qual é a função de count() no arquivo listar_notas.php?
+A função count() conta quantos registros existem no array de notas e permite exibir o total de registros cadastrados.
+
+Como o sistema identifica qual registro deve ser editado ou excluído?
+Cada registro possui um identificador único, criado com uniqid(). O sistema compara esse identificador com o recebido e realiza a operação somente no registro correspondente.
+
+Qual é a diferença entre unset() e session_destroy()?
+unset() remove um elemento específico de um array, como uma única nota. session_destroy() encerra a sessão inteira, podendo eliminar todos os dados armazenados nela.
+
+Qual é a importância de utilizar sessões ($_SESSION) neste projeto? O que aconteceria se o sistema utilizasse apenas variáveis comuns do PHP?
+As sessões permitem manter os registros disponíveis durante a navegação entre páginas. Se fossem utilizadas apenas variáveis comuns, os dados deixariam de estar disponíveis quando a execução do script terminasse, dificultando a consulta e a edição em outras páginas.
+
+Por que os dados cadastrados neste projeto podem ser perdidos? O que você mudaria para que as notas continuassem salvas mesmo depois de fechar o navegador?
+Os dados podem ser perdidos porque ficam armazenados temporariamente na sessão e não em um banco de dados permanente. Eu utilizaria um banco de dados, como MySQL, para salvar as notas e permitir que fossem recuperadas posteriormente.
+
+Como o recurso de edição ajuda a corrigir uma nota cadastrada incorretamente?
+A edição permite modificar a nota e os demais dados do registro existente, sem precisar excluir o cadastro e criá-lo novamente. Isso facilita as correções e preserva o identificador do registro.
+
+Por que cada registro precisa ter um identificador único? O que poderia acontecer se o sistema tentasse editar ou excluir um aluno utilizando apenas o nome dele?
+O identificador único permite localizar exatamente o registro desejado. Se o sistema utilizasse apenas o nome, poderia confundir alunos com nomes iguais e editar ou excluir o registro errado.
+
+Qual é a importância de validar a nota antes de armazená-la? O que poderia acontecer se o sistema aceitasse valores negativos, notas acima de 10 ou campos vazios?
+A validação garante que os dados sejam preenchidos corretamente e que a nota esteja entre 0 e 10. Sem ela, o sistema poderia armazenar informações inválidas e apresentar resultados incorretos.
+
+Por que o histórico deve armazenar somente as cinco operações mais recentes? Em quais situações seria interessante guardar um histórico maior ou completo?
+Manter somente cinco operações atende ao objetivo do desafio e evita que o histórico cresça indefinidamente. Em uma escola real, seria interessante guardar um histórico maior ou completo para auditorias, conferência de notas e identificação de alterações.
+
+Como o histórico de operações pode ajudar a identificar erros ou acompanhar as alterações realizadas no sistema? Quais informações deveriam ser registradas para tornar esse recurso mais útil?
+O histórico permite consultar operações recentes e identificar quando um cadastro foi criado, editado ou excluído. Para ser mais útil, deveria registrar a operação realizada, o aluno, a disciplina, a data e a hora e, em um sistema com usuários identificados, quem realizou a alteração.
+
+Como o uso de sessões e a ausência de um banco de dados podem limitar o compartilhamento das informações entre professores que utilizam computadores diferentes?
+As sessões armazenam dados temporários associados à navegação do usuário, e o projeto não possui um banco de dados centralizado. Por isso, os registros não ficam disponíveis de forma permanente e compartilhada entre professores em computadores diferentes.
+
+Quais cuidados de segurança devem ser tomados ao exibir os nomes dos alunos e suas notas em uma página PHP? Por que devemos utilizar recursos como htmlspecialchars()?
+É importante validar os dados recebidos, impedir que textos digitados sejam interpretados como código HTML e controlar quem pode acessar ou alterar as informações. O htmlspecialchars() transforma caracteres especiais em entidades HTML, ajudando a prevenir ataques como XSS (injeção de código no navegador).
+
+Se você fosse responsável por transformar este projeto em um sistema utilizado por uma escola real, quais três melhorias implementaria e por quê?
+1. Banco de dados MySQL: para armazenar as notas permanentemente e permitir consultas posteriores.
+2. Sistema de login e permissões: para que somente pessoas autorizadas possam consultar ou alterar os registros.
+3. Histórico completo de alterações: para acompanhar quem modificou as notas, quando a alteração ocorreu e quais dados foram modificados.
+
